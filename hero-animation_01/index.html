@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HERO ANIMATION</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Flip.min.js"></script>
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- loading -->
+    <div class="loading-screen" id="loadingScreen">
+
+        <div class="video-frame-wrapper">
+
+            <div class="video-frame" id="videoFrame">
+
+                <video id="heroVideo" autoplay muted loop playsinline>
+                    <source src="mov_hts-samp009.mp4" type="video/mp4">
+                </video>
+
+            </div>
+
+            <div class="loading-text" id="loadingText">
+                HERO ANIMATION
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- hero -->
+    <section class="hero-section" id="heroSection">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content" id="heroContent">
+
+            <h1>
+                見出し、<br>
+                テキスト。
+            </h1>
+
+            <p>
+                HERO ANIMATIONは、最初に出した動画を背景に表示し、スクロールに応じてテキストを出していくアニメーションです。
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- story -->
+    <section class="story-section">
+
+        <div class="story-inner">
+
+            <p class="story-text">
+                GSAP、<br>
+                を使用しています
+            </p>
+
+            <p class="story-text">
+                Scriptは。<br>
+                比較的軽量化と思います
+            </p>
+
+            <p class="story-text">
+                動画サイズが重いと<br>
+                読み込みまで時間がかかるので軽くするのがおすすめです。
+            </p>
+
+            <p class="story-text">
+                背景に設定する動画に合わせて<br>
+                文字色を変更しましょう。
+            </p>
+
+            <p class="story-text">
+                文字を読ませるというよりも<br>
+                動画を見せるのがメインだと思います。
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- next -->
+    <section class="next-section">
+        <h2>NEXT SECTION</h2>
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
