@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>オープニング演出デモ</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #111;
+            /* 背景は黒にしておくと画像が引き立ちます */
+            overflow: hidden;
+            font-family: sans-serif;
+        }
+
+        /* 演出全体の画面（オープニング終了後に消すことも想定） */
+        .opening-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* ★画像をランダムっぽく並べるグリッド構造 */
+        .grid-bg {
+            display: grid;
+            /* 縦5行 × 横5列のマス目を作る（数字を変えれば細かさを調整できます） */
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(5, 1fr);
+            width: 100%;
+            height: 100%;
+        }
+
+        /* マス目に入る画像（枠）の設定 */
+        .grid-item {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+
+            /* 最初は透明 ＆ 少し小さくしておく（ポコポコ感を出すため） */
+            opacity: 0;
+            transform: scale(0.6);
+        }
+
+        /* デモ用：実際は background-image: url(...) になりますが、
+       今回は分かりやすいようにグラデーション色をつけています */
+        .grid-item:nth-child(odd) {
+            background-color: #00a878;
+        }
+
+        .grid-item:nth-child(even) {
+            background-color: #00bfa5;
+        }
+
+        /* ★中央に出現する会社名（ロゴ） */
+        .company-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            font-size: 48px;
+            font-weight: bold;
+            color: #ffffff;
+            letter-spacing: 0.2em;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            z-index: 10;
+            white-space: nowrap;
+
+            /* 最初は非表示 */
+            opacity: 0;
+            pointer-events: none;
+            /* クリックの邪魔をしないように */
+        }
+
+        /* ロゴを目立たせるために、最後の背景を少し暗くするオーバーレイ */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 5;
+            opacity: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="opening-container">
+
+        <div class="grid-bg">
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+        </div>
+
+        <div class="company-logo">DIGITAL AGENCY</div>
+
+        <div class="overlay"></div>
+
+    </div>
+
+    <script>
+        // タイムラインを作成（ページが読み込まれたら勝手にスタート）
+        const tl = gsap.timeline();
+
+        // 【ステップ1】グリッド画像がランダムに埋まっていく
+        tl.to(".grid-item", {
+            opacity: 1,
+            scale: 1,         // 元の大きさに戻る
+            duration: 0.6,    // 11マスの出現スピード
+            ease: "back.out(1.2)", // ちょっとだけ「ぷるん」と弾むように出る
+
+            // ★ここが天才機能：stagger
+            stagger: {
+                amount: 2.0,      // 合計2秒かけて、全25マスを出現させる
+                from: "random"    // 出現順を完全に【ランダム】にする！！
+            }
+        });
+
+        // 【ステップ2】全部埋まったら、背景を少し暗くして文字を浮かび上がらせる準備
+        tl.to(".overlay", {
+            opacity: 1,
+            duration: 0.8
+        }, "-=0.3"); // 画像が全部埋まる少し手前からじんわり暗くし始める
+
+        // 【ステップ3】最後に中央から会社名がドカンと出現！
+        tl.to(".company-logo", {
+            opacity: 1,
+            scale: 1,          // ほんの少し大きくなりながら
+            duration: 1.2,
+            ease: "power3.out" // スッと気持ちよく止まる
+        }, "-=0.5"); // オーバーレイとほぼ同時に出現開始
+
+        // 【ステップ4】ロゴと画像を、時間差でボカしながら上にフワッと消す
+        // まずは中央のロゴを先にフワッと上に消す
+        tl.to(".company-logo", {
+            opacity: 0,
+            y: "-=100",          // 100pxだけ上に浮き上がらせる
+            filter: "blur(10px)", // ★文字をボカす！
+            duration: 0.8,
+            ease: "power2.in"
+        }, "+=1.5");           // ロゴ表示のキープ時間
+
+        // 次に、背景のグリッド画像を「バラバラにボカしながら」上に消す
+        tl.to(".grid-item", {
+            opacity: 0,
+            y: "-=150",          // 各画像が上にフワッと浮き上がる
+            filter: "blur(20px)", // ★画像をじわーっとボカす！
+            scale: 1.1,          // ほんの少しだけ拡大しながら消すと、手前に迫ってくるような立体感が出ます
+            duration: 1.2,
+            ease: "power2.inOut",
+
+            // ★ここでもstaggerを使う！下から上に向かって順番に消えていく演出
+            stagger: {
+                amount: 0.5,
+                from: "bottom"     // 画面の「下」にある画像から順番に浮き上がって消える
+            }
+        }, "-=0.5");           // ロゴが消え始める少し手前からスタート
+
+        // 最後に、真っ黒な背景枠そのものを非表示にして本編（社員の声）を完全に触れるようにする
+        tl.to(".opening-container", {
+            display: "none",     // 完全に消し去る
+            duration: 0
+        });
+    </script>
+</body>
+
+</html>

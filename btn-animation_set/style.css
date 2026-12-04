@@ -1,0 +1,657 @@
+main {
+    display: grid;
+    place-items: center;
+    height: 100vh;
+    background-color: var(--bg-color);
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    padding: 20px;
+}
+
+
+.studio-btn-wrapper {
+    display: inline-block;
+}
+
+.studio-btn-inner {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 28px;
+    border-radius: 9999px;
+    cursor: pointer;
+    color: #1f1e1b;
+    background-color: #ffffff;
+    box-shadow: inset 0 0 0 1px #1f1e1b;
+    z-index: 1;
+    overflow: hidden;
+    /* ★はみ出す青を綺麗に隠す */
+    font-family: sans-serif;
+    font-weight: bold;
+    user-select: none;
+    transition: color 0.3s ease;
+}
+
+.studio-btn-inner svg {
+    width: 14px;
+    height: 14px;
+}
+
+.studio-btn-inner svg path {
+    fill: #1f1e1b;
+    transition: fill 0.3s ease;
+}
+
+.studio-btn-inner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #007bff;
+    z-index: -1;
+    transform: scaleX(0);
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    border-radius: 50px;
+}
+
+.studio-btn-inner.is-hover::before {
+    transform-origin: left center;
+    transform: scaleX(1);
+}
+
+.studio-btn-inner.is-out::before {
+    transform-origin: right center;
+    transform: scaleX(0);
+}
+
+/* ホバー時の文字・矢印の白反転 */
+.studio-btn-inner.is-hover {
+    color: #ffffff;
+}
+
+.studio-btn-inner.is-hover svg path {
+    fill: #ffffff;
+}
+
+/* ボタン2 */
+.anim-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px;
+    background-color: #3b82f6;
+    /* 初期背景色（青） */
+    color: #ffffff;
+    text-decoration: none;
+    font-family: sans-serif;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.arrow-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background-color: #ffffff;
+    border-radius: 50%;
+
+    overflow: hidden;
+    position: relative;
+}
+
+.arrow {
+    display: inline-block;
+    color: #3b82f6;
+    font-size: 16px;
+    line-height: 1;
+
+    transform: translateX(0);
+}
+
+.anim-button:hover {
+    background-color: #1d4ed8;
+}
+
+.anim-button:hover .arrow {
+    animation: arrow-pass 0.5s ease-in-out;
+}
+
+@keyframes arrow-pass {
+    0% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    49% {
+        transform: translateX(150%);
+        opacity: 0;
+    }
+
+    50% {
+        transform: translateX(-150%);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* ボタン3 - マグネットボタン */
+.magnet-btn {
+    position: relative;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: box-shadow 0.2s ease;
+}
+
+.magnet-btn:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+
+/* SNSアイコン01 */
+.insta-btn {
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+
+    background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+    color: #ffffff;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.insta-btn:hover {
+    transform: scale(1.15) rotate(360deg);
+    box-shadow: 0 8px 20px rgba(225, 48, 108, 0.5);
+    background: linear-gradient(45deg, #fd1d1d, #e1306c, #c13584, #833ab4, #5851db, #405de6);
+}
+
+.insta-btn .insta-icon {
+    width: 30px;
+    height: 30px;
+    transition: transform 0.3s ease;
+}
+
+.insta-btn:hover .insta-icon {
+    transform: scale(1.1);
+}
+
+/* インスタ02 */
+.insta-btn_2 {
+    /* position: fixed;  固定にするといい動きをします*/
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+    border-radius: 25px;
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.insta-btn_2:hover {
+    width: 170px;
+    border-radius: 25px;
+}
+
+.insta-btn_2 .insta-icon {
+    width: 50px;
+    height: 50px;
+    padding: 13px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.insta-btn_2 .insta-text {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: bold;
+    font-size: 15px;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.insta-btn_2:hover .insta-text {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* SNS03 */
+.btn-jelly {
+    /* position: fixed; */
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    background: #E1306C;
+    color: white;
+    border-radius: 50%;
+    font-size: 30px;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(225, 48, 108, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-jelly svg {
+    width: 30px;
+    height: 30px;
+    transition: transform 0.3s ease;
+}
+
+/* ホバー時のゼリーアニメーション */
+.btn-jelly:hover {
+    animation: jelly 0.8s ease infinite;
+}
+
+@keyframes jelly {
+
+    0%,
+    100% {
+        transform: scale(1, 1);
+    }
+
+    25% {
+        transform: scale(0.9, 1.1);
+    }
+
+    50% {
+        transform: scale(1.1, 0.9);
+    }
+
+    75% {
+        transform: scale(0.95, 1.05);
+    }
+}
+
+/* スピンボタン */
+.btn-spin {
+    /* position: fixed; */
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    width: 60px;
+    height: 60px;
+    perspective: 1000px;
+    text-decoration: none;
+}
+
+.btn-spin .btn-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    backface-visibility: hidden;
+}
+
+.btn-spin .front {
+    background: #000;
+    color: #fff;
+    font-size: 10px;
+}
+
+.btn-spin .back {
+    background: #e6683c;
+    color: #fff;
+    font-weight: bold;
+    transform: rotateY(180deg);
+}
+
+.btn-spin:hover .front {
+    transform: rotateY(180deg);
+}
+
+.btn-spin:hover .back {
+    transform: rotateY(0deg);
+}
+
+/* よくあるボタン */
+.btn-a {
+    display: block;
+    width: 200px;
+    padding: 20px 0;
+    border-radius: 6px;
+    background-repeat: no-repeat;
+    background-position: 100% 0;
+    background-size: 200% auto;
+    background-image: linear-gradient(to right,
+            #a48c61 0%,
+            #a48c61 50%,
+            #000000 50%,
+            #000000 100%);
+    box-shadow: 0 3px 10px rgb(0 0 0 / 16%);
+    transition: background-position ease 0.4s;
+    text-align: center;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.btn-a:hover {
+    background-position: 0 0;
+}
+
+/* よく見るボタン2 */
+.btn-gra {
+    background: linear-gradient(270deg, #cf5747, #e8bd20, #cf5747) 0 50% / 300% 100%;
+    border-radius: 40px;
+    color: #fff;
+    display: inline-block;
+    overflow: hidden;
+    padding: 20px;
+    position: relative;
+    text-decoration: none;
+    transition: all .5s ease;
+}
+
+.btn-gra:hover {
+    background-position: 100% 50%;
+    color: #fff;
+}
+
+/* SFっぽいボタン */
+.btn-b {
+    position: relative;
+    overflow: hidden;
+    padding: 1rem 2rem;
+    border: 2px solid #0ff;
+    color: #0ff;
+    font-size: 1rem;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 8px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.2s ease;
+}
+
+.btn-b:hover {
+    background: rgba(0, 255, 255, 0.1);
+    box-shadow: 0 0 10px #0ff, 0 0 20px #0ff inset;
+}
+
+/* 波紋用エレメント */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 255, 255, 0.6) 0%, rgba(0, 255, 255, 0) 70%);
+    pointer-events: none;
+    width: 20px;
+    height: 20px;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+}
+
+/* よく見るボタン3 */
+.btn-gra_2 {
+    position: relative;
+    background: white;
+    color: #333;
+    z-index: 1;
+    overflow: hidden;
+    display: block;
+    max-width: 300px;
+    width: 100%;
+    text-align: center;
+    border: 1px solid;
+    border-color: black;
+}
+
+.btn-gra_2::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.btn-gra_2:hover::before {
+    opacity: 1;
+}
+
+
+/* がぞうボタ1 */
+.hover-button {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    /* 文字を水平中央に配置 */
+    align-items: center;
+    /* 文字を垂直中央に配置 */
+    width: 200px;
+    height: 100px;
+    overflow: hidden;
+    /* 画像が枠からはみ出ないようにする */
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+.button-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+    /* アニメーションの設定 */
+    z-index: 1;
+    /* 文字の下に配置 */
+}
+
+.button-text {
+    position: relative;
+    z-index: 2;
+    /* 画像の上に文字を配置 */
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    /* 文字の視認性を確保 */
+}
+
+/* ホバー時の設定 */
+.hover-button:hover .button-image {
+    transform: scale(1.1);
+    /* 画像を1.1倍に拡大 */
+}
+
+/* が象ボタン2 */
+.open-btn_2 {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    max-width: 300px;
+}
+
+.open-btn_2 .img-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2/3;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.open-btn_2 .img-wrapper img {
+    width: 100%;
+    height: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+    filter: grayscale(100%) brightness(100%);
+    transform: scale(1);
+    transition: filter 0.6s cubic-bezier(0.25, 1, 0.5, 1), transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.open-btn_2 .img-wrapper .hover-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -54%);
+    color: #ffffff;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    opacity: 0;
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.open-btn_2:hover .img-wrapper img {
+    filter: grayscale(0%) brightness(85%);
+    transform: scale(1.08);
+}
+
+.open-btn_2:hover .img-wrapper .hover-text {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+}
+
+/* よく見るボタン4 */
+.more-btn {
+    border: 1px solid pink;
+    max-width: 150px;
+    width: 100%;
+    max-height: 80px;
+    display: block;
+    text-align: center;
+    padding: 1rem 0;
+    color: red;
+    letter-spacing: .2rem;
+    transition: all 0.5s ease 0s;
+}
+
+.more-btn:hover {
+    letter-spacing: .5rem;
+}
+
+/* よくあるボタン5 */
+.more-btn_2 {
+    display: flex;
+}
+
+.more-btn_2 .d-font {
+    font-family: din-2014, sans-serif;
+    font-style: normal;
+    display: block;
+    order: 0;
+    margin-right: 0.7em;
+    line-height: 1;
+    white-space: nowrap;
+    transform-origin: bottom left;
+}
+
+.more-btn_2:hover .d-font {
+    transform: rotate(-10deg);
+}
+
+/* サークルボタン */
+.circle-btn {
+    position: relative;
+    display: inline-block;
+    padding: 15px 40px;
+    color: #333;
+    text-decoration: none;
+    border: 2px solid #333;
+    border-radius: 50px;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.4s;
+}
+
+
+.circle-btn::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background-color: #333;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.5s, height 0.5s;
+    z-index: -1;
+}
+
+/* ホバー時の動き */
+.circle-btn:hover {
+    color: #fff;
+}
+
+.circle-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* ループボタン */
+.btn-wrapper {
+    display: inline-block;
+    overflow: hidden;
+    position: relative;
+    height: 40px;
+    width: 200px;
+    background: #ec4899;
+    border-radius: 9999px;
+    cursor: pointer;
+    padding: 0 24px;
+    color: white;
+    font-size: 16px;
+    line-height: 40px;
+}
+
+.btn-text {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: 0;
+    text-align: center;
+}

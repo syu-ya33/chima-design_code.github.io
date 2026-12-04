@@ -1,0 +1,16 @@
+.more-btn_2 {
+  display: flex;
+}
+.more-btn_2 .d-font {
+  font-family: din-2014, sans-serif;
+  font-style: normal;
+  display: block;
+  order: 0;
+  margin-right: 0.7em;
+  line-height: 1;
+  white-space: nowrap;
+  transform-origin: bottom left;
+}
+.more-btn_2:hover .d-font {
+  transform: rotate(-10deg);
+}/*# sourceMappingURL=pic.css.map */

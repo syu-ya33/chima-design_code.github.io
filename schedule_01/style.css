@@ -1,0 +1,296 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-color: #f2f3f1;
+    --main-color: rgb(255, 106, 0);
+    --text-color: #333333;
+    --line-color: rgb(255, 167, 105);
+}
+
+body {
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", MeiRyo, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 60px 20px;
+}
+
+.schedule-section {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* -----------------------------------------
+ヘッダー（タイトルエリア）
+----------------------------------------- */
+.schedule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 50px;
+    gap: 20px;
+}
+
+.header-left .sub-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--main-color);
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.header-left .main-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--main-color);
+    line-height: 1.1;
+}
+
+.header-right {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111;
+    text-align: right;
+    line-height: 1.5;
+}
+
+/* -----------------------------------------
+パターンヘッダー (日勤 / 夜勤 タイトル)
+----------------------------------------- */
+.pattern-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--main-color);
+    margin-bottom: 40px;
+}
+
+.pattern-title svg {
+    width: 32px;
+    height: 32px;
+    fill: var(--main-color);
+}
+
+/* -----------------------------------------
+タイムライン Grid (PC: 2列 / モバイル: 1列)
+----------------------------------------- */
+.timeline-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: column;
+    /* PC時：上から下（左列）へ並べ、次に右列へ並べる */
+    grid-template-rows: repeat(3, auto);
+    column-gap: 60px;
+    row-gap: 40px;
+    margin-bottom: 30px;
+}
+
+/* タイムライン個々のアイテム */
+.timeline-item {
+    position: relative;
+    padding-left: 36px;
+}
+
+/* -----------------------------------------
+丸ドット ＆ 縦線の精密結合設定
+----------------------------------------- */
+/* 丸ドット (14px × 14px) */
+.timeline-item::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    /* 時間テキストの高さに合わせて中央配置 */
+    width: 14px;
+    height: 14px;
+    background-color: var(--main-color);
+    border-radius: 50%;
+    z-index: 2;
+    /* 縦線より手前に配置 */
+}
+
+/* 縦の直線 */
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    /* 丸ドットの中心軸(7px)に合わせて線の中心を配置 (1px幅) */
+    top: 12px;
+    /* 丸ドットの中心から線をスタート */
+    /* 下の要素の丸ドット中心までの長さを計算 (要素の高さ100% + row-gapの40px) */
+    height: calc(100% + 40px);
+    width: 1px;
+    background-color: var(--line-color);
+    z-index: 1;
+}
+
+/* 左列の最下部（3番目）と右列の最下部（6番目）の縦線を非表示にする */
+.timeline-grid .timeline-item:nth-child(3)::before,
+.timeline-grid .timeline-item:nth-child(6)::before {
+    display: none;
+}
+
+/* アイテム内部レイアウト */
+.item-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.item-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 6px;
+}
+
+.item-time {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--main-color);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.item-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111;
+    line-height: 1;
+}
+
+.item-desc {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.6;
+    margin-top: 6px;
+}
+
+.schedule-note {
+    font-size: 11px;
+    color: #666;
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+/* -----------------------------------------
+アコーディオン (夜勤パターン)
+----------------------------------------- */
+.accordion-btn {
+    width: 100%;
+    background-color: var(--main-color);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 22px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.accordion-btn:hover {
+    background-color: rgb(255, 64, 0);
+}
+
+.accordion-btn-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.accordion-btn-left svg {
+    width: 28px;
+    height: 28px;
+    fill: #fff;
+}
+
+.accordion-icon-arrow {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s ease;
+}
+
+.accordion-btn.is-open .accordion-icon-arrow {
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, opacity 0.3s ease;
+    opacity: 0;
+}
+
+.accordion-content.is-open {
+    opacity: 1;
+    padding-top: 50px;
+}
+
+/* -----------------------------------------
+レスポンシブ (スマホ表示)
+----------------------------------------- */
+@media (max-width: 768px) {
+    .schedule-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .header-right {
+        text-align: left;
+        font-size: 16px;
+    }
+
+    /* スマホでは縦1列に上から時間順に流す */
+    .timeline-grid {
+        grid-template-columns: 1fr;
+        grid-auto-flow: row;
+        grid-template-rows: auto;
+        row-gap: 30px;
+    }
+
+    /* スマホ時の縦線高さを調整 (row-gapが30pxになるため) */
+    .timeline-item::before {
+        display: block !important;
+        height: calc(100% + 30px);
+    }
+
+    /* 3番目（10:30）の線を表示に戻し、最後の6番目（17:00）だけ線を消す */
+    .timeline-grid .timeline-item:nth-child(3)::before {
+        display: block !important;
+    }
+
+    .timeline-grid .timeline-item:nth-child(6)::before {
+        display: none !important;
+    }
+
+    .item-time {
+        font-size: 22px;
+    }
+
+    .item-title {
+        font-size: 15px;
+    }
+
+    .accordion-btn {
+        padding: 16px 20px;
+        font-size: 16px;
+    }
+}

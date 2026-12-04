@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPアニメーション 案A</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: sans-serif;
+            background: #0b0f19;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* OP画面 */
+        #op-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #0a0e17;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* カウントアップ数字 */
+        .op-counter {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #38bdf8;
+            font-family: monospace;
+        }
+
+        /* テキスト表示領域 */
+        .op-text-wrapper {
+            display: none;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .op-sub {
+            font-size: 1.2rem;
+            color: #38bdf8;
+            letter-spacing: 0.2em;
+            margin-bottom: 0.5rem;
+            transform: translateY(100%);
+        }
+
+        .op-main {
+            font-size: 2.5rem;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+            transform: translateY(-100%);
+        }
+
+        /* 本編 */
+        #main-site {
+            opacity: 0;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #1e293b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="op-overlay">
+        <!-- カウント数字 -->
+        <div class="op-counter" id="counter">00</div>
+
+        <!-- テキスト（ここを書き換えるだけで対応可能） -->
+        <div class="op-text-wrapper" id="text-wrapper">
+            <div class="op-sub" id="op-sub">subtitle</div>
+            <div class="op-main" id="op-main">おっきなタイトル</div>
+        </div>
+    </div>
+
+    <div id="main-site">
+        <section class="hero">
+            <h1>ヒーローセクション</h1>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const counter = document.getElementById("counter");
+            const textWrapper = document.getElementById("text-wrapper");
+            const sub = document.getElementById("op-sub");
+            const main = document.getElementById("op-main");
+            const overlay = document.getElementById("op-overlay");
+            const mainSite = document.getElementById("main-site");
+
+            const obj = { val: 0 };
+            const tl = gsap.timeline();
+
+            // 1. カウントアップ（0 -> 100）
+            tl.to(obj, {
+                val: 100,
+                duration: 1.2,
+                ease: "power2.inOut",
+                onUpdate: () => {
+                    counter.textContent = Math.floor(obj.val).toString().padStart(2, "0");
+                }
+            })
+                // 2. 数字がフェードアウトしてテキスト枠が出現
+                .to(counter, {
+                    opacity: 0,
+                    scale: 0.5,
+                    duration: 0.3,
+                    onComplete: () => {
+                        counter.style.display = "none";
+                        textWrapper.style.display = "block";
+                    }
+                })
+                // 3. 上下からテキストが挟み込むようにスライドイン
+                .to([sub, main], {
+                    y: "0%",
+                    duration: 0.6,
+                    ease: "power3.out",
+                    stagger: 0.1
+                })
+                // 4. 少し静止
+                .to({}, { duration: 0.8 })
+                // 5. 黒幕が上にスライドアウトして本編へ
+                .to(overlay, {
+                    y: "-100%",
+                    duration: 0.8,
+                    ease: "power4.inOut"
+                })
+                .to(mainSite, { opacity: 1, duration: 0.4 }, "-=0.4");
+        });
+    </script>
+</body>
+
+</html>

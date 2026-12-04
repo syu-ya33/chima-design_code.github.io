@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPアニメーション 案C</title>
+
+    <!-- GSAP Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            background-color: #0b0f19;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* ==========================================
+       1. シネマティック（黒帯）オーバーレイ
+       ========================================== */
+        #op-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 9999;
+            pointer-events: none;
+            /* クリックを通す */
+        }
+
+        /* 上下の黒帯 */
+        .cinema-bar {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 50vh;
+            /* 初期は画面上下を覆う */
+            background-color: #05080f;
+            z-index: 2;
+        }
+
+        .bar-top {
+            top: 0;
+        }
+
+        .bar-bottom {
+            bottom: 0;
+        }
+
+        /* 中央のテキスト表示領域 */
+        .op-text-area {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            text-align: center;
+            width: 90%;
+            max-width: 800px;
+        }
+
+        /* 切り替わるメッセージ（重ねて配置） */
+        .op-msg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            opacity: 0;
+            font-size: clamp(1.5rem, 4vw, 2.8rem);
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: #ffffff;
+            white-space: nowrap;
+        }
+
+        /* 最後の社名強調 */
+        .op-msg.final {
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            color: #38bdf8;
+            /* ポイントカラー */
+        }
+
+        /* ==========================================
+       2. メインサイト本編
+       ========================================== */
+        #main-site {
+            opacity: 0;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- OPオーバーレイ -->
+    <div id="op-container">
+        <div class="cinema-bar bar-top" id="bar-top"></div>
+
+        <div class="op-text-area">
+            <!-- メッセージはここを書き換えるだけでOK（何個でも増やせます） -->
+            <div class="op-msg">つなぐ。</div>
+            <div class="op-msg">動かす。</div>
+            <div class="op-msg final">共和運輸株式会社</div>
+        </div>
+
+        <div class="cinema-bar bar-bottom" id="bar-bottom"></div>
+    </div>
+
+    <!-- メインサイト本編 -->
+    <div id="main-site">
+        <section class="hero">
+            <div id="hero-content">
+                <h1>運ぶのは、人と未来。</h1>
+                <p>ここに採用サイトのメインコンテンツが入ります。</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const msgs = document.querySelectorAll(".op-msg");
+            const barTop = document.getElementById("bar-top");
+            const barBottom = document.getElementById("bar-bottom");
+            const mainSite = document.getElementById("main-site");
+            const heroContent = document.getElementById("hero-content");
+
+            const tl = gsap.timeline();
+
+            // 1. 各メッセージを順番にフェードイン＆アウト
+            msgs.forEach((msg, index) => {
+                const isLast = index === msgs.length - 1;
+
+                tl.to(msg, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: "power2.out"
+                })
+                    .to({}, { duration: 0.6 }); // 静止して読ませる時間
+
+                // 最後のメッセージ以外はフェードアウトして次へ
+                if (!isLast) {
+                    tl.to(msg, {
+                        opacity: 0,
+                        y: -10,
+                        duration: 0.5,
+                        ease: "power2.in"
+                    });
+                }
+            });
+
+            // 2. 最後の社名（共和運輸株式会社）を残したまま、上下の黒帯が開く
+            tl.to([barTop, barBottom], {
+                height: "0vh", // 上下の帯が開いて画面が広がる
+                duration: 1.0,
+                ease: "power4.inOut"
+            }, "+=0.2")
+
+                // 3. 背景（本編）が見えると同時に文字も消えて本編に切り替わる
+                .to(msgs[msgs.length - 1], {
+                    opacity: 0,
+                    scale: 1.1,
+                    duration: 0.5,
+                    ease: "power2.out"
+                }, "-=0.8")
+
+                // 4. 本編のコンテンツを表示
+                .to(mainSite, { opacity: 1, duration: 0.4 }, "-=0.6")
+                .from(heroContent, { y: 30, opacity: 0, duration: 0.8, ease: "power3.out" }, "-=0.2");
+
+        });
+    </script>
+</body>
+
+</html>

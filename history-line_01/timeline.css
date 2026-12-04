@@ -1,0 +1,133 @@
+    :root {
+        --green: orange;
+        --green-light: rgb(255, 64, 0);
+        --ink: #16241a;
+        --paper: #fbfbf9;
+        --line: #dedcd4;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: var(--paper);
+        font-family: 'Noto Sans JP', sans-serif;
+        color: var(--ink);
+        padding: 60px 24px 120px;
+    }
+
+    .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        position: relative;
+    }
+
+    header {
+        text-align: center;
+        margin-bottom: 70px;
+    }
+
+    h1 {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 800;
+        font-size: 40px;
+        letter-spacing: 2px;
+        margin: 0;
+    }
+
+    .sub {
+        color: var(--green);
+        font-weight: 700;
+        margin-top: 6px;
+        font-size: 15px;
+    }
+
+    .timeline {
+        position: relative;
+    }
+
+    .rail {
+        position: absolute;
+        left: 11px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--line);
+    }
+
+    .rail-fill {
+        position: absolute;
+        left: 11px;
+        top: 0;
+        width: 2px;
+        height: 0%;
+        background: linear-gradient(var(--green), var(--green-light));
+        transition: height 0.05s linear;
+    }
+
+    .row {
+        position: relative;
+        display: grid;
+        grid-template-columns: 24px 100px 1fr;
+        /* gutter(dot) / year / content */
+        gap: 16px;
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.7s cubic-bezier(.2, .7, .3, 1), transform 0.7s cubic-bezier(.2, .7, .3, 1);
+    }
+
+    .row.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .dot-cell {
+        position: relative;
+    }
+
+    .dot {
+        position: absolute;
+        left: 6px;
+        /* gutter中央=12pxに、dot直径12pxなので6pxオフセット */
+        top: 4px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--paper);
+        border: 2px solid var(--green);
+        transform: scale(0);
+        transition: transform 0.4s cubic-bezier(.3, 1.4, .5, 1) 0.15s;
+    }
+
+    .row.visible .dot {
+        transform: scale(1);
+    }
+
+    .year {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 800;
+        font-size: 26px;
+        color: var(--green);
+        line-height: 1.1;
+    }
+
+    .content p {
+        margin: 0 0 4px;
+        font-size: 14.5px;
+        line-height: 1.6;
+    }
+
+    .blank_space {
+        height: 500px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        font-size: 32px;
+        font-weight: bold;
+        color: #999;
+    }
